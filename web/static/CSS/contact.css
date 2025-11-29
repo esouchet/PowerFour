@@ -1,0 +1,290 @@
+/* Reset all elements: remove default margin/padding and use border-box sizing */
+*{
+   padding: 0;
+   margin: 0;
+   box-sizing: border-box;
+}
+
+/* Body background: vertical gradient */
+body {
+    background: linear-gradient(#B6D3D1,#abe2df);
+}
+
+/* Header styles */
+.main-head { 
+    background-color: #333;
+    color: white;
+    text-align: center; 
+    overflow: hidden; 
+}
+
+/* Navigation bar: using CSS grid with three columns */
+nav { 
+    min-height: 10vh;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 2rem;
+} 
+
+/* Logo styling: left-aligned, large uppercase text with shadow */
+.logo {
+    justify-self: start;
+    font-size: 2rem;
+    text-transform: uppercase;
+    position: relative;
+    left: 2rem;
+    text-shadow: 2px 2px black;
+}
+
+/* Profile button container centering */
+.profil {
+    justify-content: center;
+}
+
+/* Profile button base styles */
+.button-profil {
+
+  align-items: center;
+  background-color: linear-gradient(144deg,#ffffff, #ffffff 50%,#ffffff);
+  border-radius: 8px;
+  box-shadow: white(151, 65, 252, 0.2) 0 15px 30px -5px;
+  box-sizing: border-box;
+  color: #ffffff;
+  display: flex;
+  font-family: Phantomsans, sans-serif;
+  font-size: 20px;
+  justify-content: center;
+  line-height: 1em;
+  max-width: 100%;
+  min-width: 140px;
+  padding: 3px;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Remove outline on hover/focus */
+.button-.profil,
+.button-profil:hover {
+  outline: 0;
+}
+
+/* Profile button color, padding and transition */
+.button-profil {
+  background-color: rgb(67, 64, 64);
+  padding: 16px 24px;
+  border-radius: 6px;
+  width: 100%;
+  height: 100%;
+  transition: 300ms;
+}
+
+/* Profile button adjustments for larger screens */
+@media (min-width: 768px) {
+  .button-profil {
+    font-size: 24px;
+    min-width: 196px;
+  }
+}
+
+/* Return button base styles */
+.button-return {
+
+  appearance: none;
+  background-color: #333;
+  border-width: 0;
+  box-sizing: border-box;
+  color: white;
+  cursor: pointer;
+  display: inline-block;
+  font-family: Phantomsans, sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1em;
+  margin: 0;
+  opacity: 1;
+  outline: 0;
+  padding: 1.5em 2.2em;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  text-rendering: geometricprecision;
+  text-transform: uppercase;
+  transition: opacity 300ms cubic-bezier(.694, 0, 0.335, 1),background-color 100ms cubic-bezier(.694, 0, 0.335, 1),color 100ms cubic-bezier(.694, 0, 0.335, 1);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+/* Return button animations and clip-path effects */
+.button-return {
+  animation: opacityFallbackOut .5s step-end forwards;
+  backface-visibility: hidden;
+  background-color: #333;
+  clip-path: polygon(-1% 0, 0 0, -25% 100%, -1% 100%);
+  content: "";
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  transform: translateZ(0);
+  transition: clip-path .5s cubic-bezier(.165, 0.84, 0.44, 1), -webkit-clip-path .5s cubic-bezier(.165, 0.84, 0.44, 1);
+  width: 100%;
+}
+
+/* Another clip-path adjustment for return button */
+.button-return {
+  animation: opacityFallbackIn 0s step-start forwards;
+  clip-path: polygon(0 0, 101% 0, 101% 101%, 0 101%);
+}
+
+/* Ensure return button background is consistent */
+.button-return {
+  background-color: #333;
+}
+
+/* Return button layering */
+.button-return {
+  z-index: 1;
+  position: relative;
+}
+
+/* Align the return button to the right in the nav */
+.return {
+  justify-self: end;
+}
+
+/* Main container for contact form, centered vertically and horizontally */
+.contact-container {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Left section: contact form layout */
+.contact-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background-color: #4c4848;    
+    border-radius: 30px;
+    padding: 20px;
+}
+
+/* Contact form title styles */
+.contact-left-title h2 {
+    font-weight: 600;
+    color: white;
+    font-size: 40px;
+    margin-bottom: 5px;
+}
+
+/* Title underline */
+.contact-left-title hr {
+    border: none;
+    width: 295px;
+    height: 5px;
+    background-color: white;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* Input fields styling */
+.contact-inputs {
+    width: 400px;
+    height: 50px;
+    border: none;
+    outline: none;
+    padding-left: 25px;
+    font-weight: 500;
+    color: #666;
+    border-radius: 50px;
+}
+
+/* Textarea styling */
+.message-box {
+    width: 400px;
+    height: 150px;
+    border: none;
+    outline: none;
+    padding-left: 25px;
+    font-weight: 500;
+    color: #666;
+    border-radius: 50px;
+    resize: none;
+}
+
+/* Extra adjustments for textarea */
+.contact-left textarea {
+    height: 140;
+    padding-top: 15px;
+    border-radius: 20px;
+}
+
+/* Input focus state */
+.contact-inputs:focus {
+    border: 2px solid rgb(99, 88, 88);
+}
+
+
+.message-box:focus {
+    border: 2px solid rgb(99, 88, 88);
+}
+
+/* Placeholder text color */
+.contact-inputs::placeholder {
+    color: rgb(99, 88, 88);
+}
+
+.message-box::placeholder {
+    color: rgb(99, 88, 88);
+}
+
+/* Submit button styles */
+.contact-left button {
+    display: flex;
+    align-items: center;
+    padding: 15px 30px;
+    font-size: 16px;
+    color: white;
+    gap: 10px;
+    border: none;
+    border-radius: 50px;
+    background: rgb(87, 85, 85);
+    cursor: pointer;
+}
+
+/* Icon inside submit button */
+.contact-left button img{
+    height: 15px;
+}
+
+/* Right section: image or decoration */
+.contact-right img{
+    width: 500px;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width:800px)  {
+    .contact-inputs {
+        width: 80vw;
+
+    }
+    .contact-right {
+        display: none;
+    }
+    
+    .message-box {
+        width: 80vw;
+    }
+}

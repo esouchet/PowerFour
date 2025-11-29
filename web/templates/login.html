@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Power Four</title>
+    <link rel="stylesheet" href="/static/css/login.css">
+</head>
+<body>
+    <!-- Login Container -->
+    <div class="login-container">
+        <div class="logo">P4</div>
+
+        <h1>Welcome</h1>
+
+        <p class="subtitle">Log in to play Power Four</p>
+
+        <div class="error-message" id="errorMessage">
+            Invalid credentials
+        </div>
+
+        <!-- Login Form -->
+        <form method="POST" action="/login">
+            <!-- Username Input -->
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    placeholder="jeandupont"
+                    required
+                >
+            </div>
+
+            <!-- Password Input -->
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    placeholder="••••••••"
+                    required
+                >
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-login">Log In</button>
+        </form>
+
+        <!-- Divider -->
+        <div class="divider">
+            <span>or</span>
+        </div>
+
+        <!-- Signup Link -->
+        <div class="signup-link">
+            Don't have an account? <a href="/signup">Sign Up</a>
+        </div>
+    </div>
+
+    <!-- Login Script -->
+    <script src="/static/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form</title>
+    <link rel="stylesheet" href="..\static\CSS\contact.css">
+</head>
+<body>
+    <!-- Main header with navigation -->
+     <header class="main-head">
+        <nav>
+        <!-- Logo on the left -->
+      <div class="logo">The Ultimate Power 4</div>*
+         <!-- Profile button form -->
+      <form method="POST" action="/profile" class="profil">
+      <button type="submit" class="button-profil">Profil</button></form>
+       <!-- Return button form -->
+      <form method="POST" action="/board" class="return">
+      <button type="submit" class="button-return">Return</button></form>
+        </nav>
+  </header>
+    <!-- Main contact form container -->
+    <div class="contact-container">
+        <!-- Left section: contact form -->
+        <form action="https://api.web3forms.com/submit" class="contact-left">
+             <!-- Form title and separator -->
+            <div class="contact-left-title">
+                <h2>Any suggestions?</h2>
+                <hr>
+            </div>
+
+            <!-- User input fields -->
+             <input type="hidden" name="access_key" value="5a06e824-2dbd-4af5-a091-cad02e017667">
+             <input type="text" name="Nom" placeholder="Your Username" class="contact-inputs" required>
+             <input type="mail" name="Mail" placeholder="Your Email" class="contact-inputs" required>
+             <textarea name="message" placeholder="Your suggestion" class="message-box" required></textarea>
+             <!-- Submit button with arrow icon -->
+             <button type="submit">Submit <img src="\web\assets\arrow_icon.png" alt=""></button>
+        </form>
+        <!-- Right section: can be used for images, info, or decoration -->
+        <div class="contact-right">     
+
+        </div>
+    </div>
+    
+</body>
+</html>

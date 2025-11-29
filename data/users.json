@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1763990842310736400,
+    "username": "Erwan",
+    "password": "$2a$10$efLF4/Mb.DwY67N4jgkRw.27AtpAkz15atVfgQ0GBVxCHlRpYautC",
+    "email": "erwan.souchet@ynov.com",
+    "createdAt": "2025-11-24T14:27:22.3107364+01:00",
+    "lastLogin": "2025-11-28T16:00:07.9438908+01:00",
+    "stats": {
+      "totalGames": 6,
+      "wins": 6,
+      "losses": 0,
+      "draws": 0,
+      "winRate": 100
+    }
+  },
+  {
+    "id": 1764233635024775900,
+    "username": "Erwan2",
+    "password": "$2a$10$CzvuH3lwfoZa2IYIYv8AZOgOJS0bKPVBdciw1s3cckVXB.A9rS7hu",
+    "email": "r.one.s.1309@gmail.com",
+    "createdAt": "2025-11-27T09:53:55.0247759+01:00",
+    "lastLogin": "2025-11-27T09:53:55.0247759+01:00",
+    "stats": {
+      "totalGames": 0,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "winRate": 0
+    }
+  },
+  {
+    "id": 1764323402540415700,
+    "username": "Erwan3",
+    "password": "$2a$10$sVxGxO1S2dPVe4uj/tkrQO.5tbpQUPl/TKzNmPDQ0x/Ea8pbLEmq2",
+    "email": "erwan.souchet@lycee-jblt.fr",
+    "createdAt": "2025-11-28T10:50:02.5404157+01:00",
+    "lastLogin": "2025-11-28T10:50:02.5404157+01:00",
+    "stats": {
+      "totalGames": 1,
+      "wins": 1,
+      "losses": 0,
+      "draws": 0,
+      "winRate": 100
+    }
+  }
+]

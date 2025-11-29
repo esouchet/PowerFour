@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Power Four</title>
+    <link rel="stylesheet" href="/static/css/profile.css">
+</head>
+<body>
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar" onclick="changeAvatar()">
+                <span id="avatarText">P4</span>
+            </div>
+            <h1 class="profile-name" id="userName">Loading...</h1>
+            <p class="profile-status">Member since...</p>
+        </div>
+
+        <div class="profile-body">
+            <!-- Main Stats -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number" id="gamesPlayed">0</div>
+                    <div class="stat-label">Games Played</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="gamesWon">0</div>
+                    <div class="stat-label">Wins</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="winRate">0%</div>
+                    <div class="stat-label">Win Rate</div>
+                </div>
+            </div>
+
+            <!-- Personal Information -->
+            <div class="info-section">
+                <h2 class="info-title">Personal Information</h2>
+                <div class="info-row">
+                    <span class="info-label">Username</span>
+                    <span class="info-value" id="displayUsername">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Email</span>
+                    <span class="info-value" id="displayEmail">-</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="openEditModal()">Edit Profile</button>
+                <button class="btn btn-primary" onclick="window.location.href='/board'">Play</button>
+                <button class="btn btn-danger" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Edit Profile</h2>
+            <form id="editForm" onsubmit="event.preventDefault(); saveProfile();">
+                <div class="form-group">
+                    <label for="editName">Username</label>
+                    <input type="text" id="editName" disabled style="background: #f0f0f0; cursor: not-allowed;">
+                    <small style="color: #666; font-size: 0.8rem;">Username cannot be changed</small>
+                </div>
+                <div class="form-group">
+                    <label for="editEmail">Email</label>
+                    <input type="email" id="editEmail" required>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Power 4</title>
+  <link rel="stylesheet" href="/static/css/board.css">
+</head>
+<body>
+  <!-- Main Header and Navigation -->
+  <header class="main-head">
+    <nav>
+      <div class="logo">The Ultimate Power 4</div>
+      <!-- Profile Button -->
+    <form method="POST" action="/profile" class="profil">
+      <button type="submit" class="button-profil">Profil</button></form>
+      <!-- Game Status Display -->
+      {{/* 
+        Check if the game is over.
+        - .GameOver: boolean flag set by Go backend to indicate if the game ended
+        - .Winner: string containing the winner's name; empty if draw
+      */}}
+      {{if .GameOver}}
+        {{if .Winner}}
+          <!-- Display Winner -->
+          <h2 style="color:#ffff00; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+            🏆 Winner: {{.Winner}}
+          </h2>
+        {{else}}
+          <!-- Display Draw -->
+          <h2 style="color:#ff9900; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+            🤝 Draw: The grid is full!
+          </h2>
+        {{end}}
+      {{else}}
+        <!-- Display Current Player Turn -->
+        <div class="player">Turn: {{.CurrentPlayer}}</div>
+        {{/* .CurrentPlayer is set in the Go backend based on whose turn it is ("Red" or "Yellow") */}}
+      {{end}}
+    </nav>
+  </header>
+
+  <!-- Column Buttons to Play a Move -->
+  <form method="POST" action="/move" class="button-row">
+    {{/* 
+      Loop over columns in the first row of the board to generate buttons
+      - .Board: 2D slice from Go backend representing the grid
+      - Each button sends its column index in the "col" POST field
+      - Disabled if game is over
+    */}}
+    {{range $j, $_ := index .Board 0}}
+      <button type="submit" name="col" value="{{$j}}" {{if $.GameOver}}disabled{{end}}>{{$j}}</button>
+    {{end}}
+  </form>
+
+  <!-- Game Board Grid -->
+   <div class="table-container">
+  <table>
+    {{/* Iterate through rows and cells of the board */}}
+    {{range $row := .Board}}
+      <tr>
+        {{range $cell := $row}}
+          <td>
+            {{/* 
+              Render each cell as a circle div
+              - Yellow for "Yellow" pieces
+              - Red for "Red" pieces
+              - Empty otherwise
+            */}}
+            <div class="circle {{if eq $cell "Yellow"}}yellow{{else if eq $cell "Red"}}red{{end}}"></div>
+          </td>
+        {{end}}
+      </tr>
+    {{end}}
+  </table>
+   </div>
+
+  <!-- Restart Game Button -->
+  <form method="POST" action="/restart">
+    <button type="submit" class="button-restart">Restart Game</button>
+  </form>
+
+  <!-- Page Button -->
+  <form method="POST" action="/contact">
+    <button type="submit" class="button-suggest">Suggest ?</button>
+  </form>
+
+  <script src="/static/js/board.js"></script>
+</body>
+</html>
